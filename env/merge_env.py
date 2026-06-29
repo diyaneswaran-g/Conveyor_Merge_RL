@@ -89,13 +89,13 @@ class MergeEnv:
         
 
         # random arrivals
-        if random.random() < 0.15:
+        if random.random() < 0.30:
             self.left_queue = min(
                 self.left_queue + 1,
                 self.max_queue
             )
 
-        if random.random() < 0.15:
+        if random.random() < 0.30:
             self.right_queue = min(
                 self.right_queue + 1,
                 self.max_queue

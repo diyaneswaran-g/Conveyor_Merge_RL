@@ -1,6 +1,7 @@
 import pickle
 
 from env.merge_env import MergeEnv
+# from env.merge_env_heavy import MergeEnv
 from agents.q_learning_agent import QLearningAgent
 
 env = MergeEnv()
