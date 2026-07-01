@@ -107,7 +107,7 @@ class MergeEnv:
 
         if self.downstream_blocked == 1:
             
-            if random.random() < 0.50:
+            if random.random() < 0.30:
                 self.downstream_blocked = 0 
 
         # Update waiting counters

@@ -30,6 +30,7 @@
 # print("Final RQ:", env.right_queue)
 
 from env.merge_env import MergeEnv
+# from env.merge_env_heavy import MergeEnv
 from baselines.controller import (
     AlternatingController,
     FixedPriorityController,
@@ -37,7 +38,7 @@ from baselines.controller import (
 )
 
 
-def evaluate(controller, name):
+def evaluate(controller, name, print_output=True):
 
     env = MergeEnv()
 
@@ -62,16 +63,19 @@ def evaluate(controller, name):
         if done:
             break
 
-    print()
-    print("==============")
-    print(name)
-    print("==============")
-    print("Throughput :", throughput)
-    print("Reward     :", round(total_reward, 2))
-    print("Final LQ   :", env.left_queue)
-    print("Final RQ   :", env.right_queue)
-    print("Unique states:", len(visited))
-    print()
+    if print_output:
+        print()
+        print("==============")
+        print(name)
+        print("==============")
+        print("Throughput :", throughput)
+        print("Reward     :", round(total_reward, 2))
+        print("Final LQ   :", env.left_queue)
+        print("Final RQ   :", env.right_queue)
+        print("Unique states:", len(visited))
+        print()
+
+    return throughput, total_reward
 
 
 if __name__ == "__main__":

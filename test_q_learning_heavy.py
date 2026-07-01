@@ -25,11 +25,7 @@ throughput = 0
 
 while True:
 
-    # exploit only
-    action = agent.get_action(
-        state,
-        training=False
-    )
+    action = agent.select_action(state)
 
     next_state, reward, done, _ = env.step(action)
 

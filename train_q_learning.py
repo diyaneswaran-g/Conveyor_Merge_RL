@@ -7,6 +7,10 @@ from agents.q_learning_agent import QLearningAgent
 env = MergeEnv()
 agent = QLearningAgent()
 
+reward_history = []
+throughput_history = []
+epsilon_history = []
+
 episodes = 1000
 
 best_reward = -999999
@@ -43,6 +47,12 @@ for episode in range(episodes):
 
     agent.decay()
 
+
+
+    reward_history.append(total_reward)
+    throughput_history.append(throughput)
+    epsilon_history.append(agent.epsilon)
+
     if total_reward > best_reward:
         best_reward = total_reward
 
@@ -58,6 +68,18 @@ print()
 print("Training completed")
 print("Q-table size:", len(agent.q_table))
 print("Best reward:", best_reward)
+
+
+
+with open("reward_history.pkl","wb") as f:
+    pickle.dump(reward_history,f)
+
+with open("throughput_history.pkl","wb") as f:
+    pickle.dump(throughput_history,f)
+
+with open("epsilon_history.pkl","wb") as f:
+    pickle.dump(epsilon_history,f)
+
 
 
 

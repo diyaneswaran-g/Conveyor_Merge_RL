@@ -1,56 +1,66 @@
 import pickle
+import statistics
 
 from env.merge_env import MergeEnv
 from agents.q_learning_agent import QLearningAgent
 
-# Create environment
-env = MergeEnv()
 
-# Create agent
-agent = QLearningAgent()
+def evaluate_q(episodes=100):
 
-# Load trained Q-table
-with open(
-    "models/q_table.pkl",
-    "rb"
-) as f:
-    agent.q_table = pickle.load(f)
+    # Create environment
+    env = MergeEnv()
 
-episodes = 100
+    # Create agent
+    agent = QLearningAgent()
 
-throughputs = []
-rewards = []
+    # Load trained Q-table
+    with open(
+        "models/q_table.pkl",
+        "rb"
+    ) as f:
+        agent.q_table = pickle.load(f)
 
-for _ in range(episodes):
+    throughputs = []
+    rewards = []
 
-    state = env.reset()
+    for _ in range(episodes):
 
-    total_reward = 0
-    throughput = 0
+        state = env.reset()
 
-    while True:
+        total_reward = 0
+        throughput = 0
 
-        action = agent.select_action(state)
+        while True:
 
-        next_state, reward, done, _ = env.step(action)
+            action = agent.select_action(state)
 
-        state = next_state
+            next_state, reward, done, _ = env.step(action)
 
-        total_reward += reward
+            state = next_state
 
-        if reward > 0:
-            throughput += 1
+            total_reward += reward
 
-        if done:
-            break
+            if reward > 0:
+                throughput += 1
 
-    throughputs.append(throughput)
-    rewards.append(total_reward)
+            if done:
+                break
 
-print()
-print("Average Throughput:",
-      sum(throughputs)/len(throughputs))
-print("Maximum Throughput:",
-      max(throughputs))
-print("Average Reward:",
-      sum(rewards)/len(rewards))
+        throughputs.append(throughput)
+        rewards.append(total_reward)
+
+    return {
+        "avg_throughput": sum(throughputs)/len(throughputs),
+        "max_throughput": max(throughputs),
+        "avg_reward": sum(rewards)/len(rewards),
+        "std_throughput": statistics.stdev(throughputs)
+    }
+
+
+if __name__ == "__main__":
+    results = evaluate_q()
+    print()
+    print("Average Throughput:", results["avg_throughput"])
+    print("Maximum Throughput:", results["max_throughput"])
+    print("Average Reward:", results["avg_reward"])
+    print("Std Throughput:", results["std_throughput"])
